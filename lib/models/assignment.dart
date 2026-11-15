@@ -1,3 +1,4 @@
+
 enum TaskPriority { low, medium, high }
 
 extension TaskPriorityLabel on TaskPriority {
@@ -24,26 +25,29 @@ class Assignment {
     required this.notes,
     this.isCompleted = false,
     List<String>? subtasks,
-  }) : subtasks =
-           subtasks ??
-           <String>['Start assignment', 'Review work', 'Submit assignment'],
-       checkedSubtasks = List<bool>.filled(
-         (subtasks ??
-                 <String>[
-                   'Start assignment',
-                   'Review work',
-                   'Submit assignment',
-                 ])
-             .length,
-         false,
-       );
+  })  : subtasks = subtasks ??
+            <String>[
+              'Start assignment',
+              'Review work',
+              'Submit assignment',
+            ],
+        checkedSubtasks = List<bool>.filled(
+          (subtasks ??
+                  <String>[
+                    'Start assignment',
+                    'Review work',
+                    'Submit assignment',
+                  ])
+              .length,
+          false,
+        );
 
   final String id;
   String title;
   final String subject;
   final String source;
-  final DateTime dueDate;
-  final TaskPriority priority;
+  DateTime dueDate;
+  TaskPriority priority;
   String notes;
   bool isCompleted;
   final List<String> subtasks;
@@ -51,4 +55,6 @@ class Assignment {
 }
 
 bool sameDay(DateTime a, DateTime b) =>
-    a.year == b.year && a.month == b.month && a.day == b.day;
+    a.year == b.year &&
+    a.month == b.month &&
+    a.day == b.day;
