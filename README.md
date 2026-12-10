@@ -38,3 +38,16 @@ Accounts and assignments are stored locally in shared_preferences / browser stor
 
 ## Collaboration
 Asyifa, Moza, Sheika, Seyna. **Each member must contribute authentic edits and make their own GitHub commit before claiming completion of the group Git requirement.** See `TEAM_ROLES_AND_TEACHER_QA.md`.
+
+## Android school release
+
+Version: 1.1.0+2. The offline Android build retains local account authentication and per-account SharedPreferences storage. The existing application ID and school-project signing configuration are retained. Build with:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+The APK is generated at `build/app/outputs/flutter-apk/app-release.apk`. Copy it as `AssignmentDeadlineManager.apk` for submission. Install and verify the release on a real Android phone before recording. Cloud sync and device push notifications are not included in this release.
